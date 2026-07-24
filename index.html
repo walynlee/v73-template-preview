@@ -30,7 +30,6 @@ a, a:link, a:visited, a:hover, a:active { color: #fde047 !important; text-decora
 /* Section */
 .section { background: #1a1a1a; border-radius: 14px; padding: 36px; margin-bottom: 32px; border: 1px solid #262626; }
 .section h2 { font-size: 24px; margin-bottom: 20px; color: #fafafa; border-left: 5px solid #f97316; padding-left: 20px; display: flex; align-items: center; }
-.section h2.with-btn { justify-content: space-between; }
 
 /* Static chart: CSP-safe, no JavaScript required */
 .chart-wrap { margin-bottom: 32px; }
@@ -95,7 +94,7 @@ tr:hover td { background: #262626; }
       <h1>V73 报告模板预览</h1>
     </div>
   </div>
-  <div class="header-tagline-row"><span class="desc">标准 V73 报告骨架 — 页脚仅含数据源+共创者，无 QR/十七说跨境</span></div>
+  <div class="header-tagline-row"><span class="desc">标准 V73 报告骨架 — 页脚仅含数据源+共创者，双按钮下载</span></div>
   <div class="header-info-line" style="color:#fafafa">丁支SKILLS：报告生成与交付工作流</div>
   <div class="header-info-line" data-share-date>时间：2026-07-24</div>
   <div class="header-info-line" data-share-source>数据源：<a href="https://dinzee.ai/" target="_blank">Dinzee</a>（MCP API）</div>
@@ -109,14 +108,15 @@ tr:hover td { background: #262626; }
     <div class="stat"><div class="num">60</div><div class="label">平均评分</div></div>
   </div></div>
   <div class="section">
-    <h2 class="with-btn"><span>📊 供应商评分明细</span><a class="dl-btn" href="demo.xlsx" download>📥 下载 Excel</a></h2>
-    <div class="table-box"><table>
-      <thead><tr><th>#</th><th>商品名称</th><th>价格</th><th>30天订单</th><th>公司</th><th>总分</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>示例商品 A</td><td>¥15.0</td><td>17,499</td><td>示例公司A</td><td>90</td></tr>
-        <tr><td>2</td><td>示例商品 B</td><td>¥21.0</td><td>8,321</td><td>示例公司B</td><td>82</td></tr>
-      </tbody></table></div>
-    <div class="insight-box"><h4>关键洞察</h4><ul><li>示例洞察文案</li></ul></div>
+  <h2 style="display:flex;justify-content:space-between;align-items:center">
+      <span>📊 供应商评分明细</span>
+      <span style="flex-shrink:0;display:flex;gap:0">
+        <a class="dl-btn" href="demo.xlsx" download style="font-size:14px;background:#f97316;color:#fff!important;padding:8px 16px;border-radius:6px 0 0 6px;text-decoration:none">📥 下载 Excel</a>
+        <a class="dl-btn" href="demo.xlsx" download style="font-size:14px;background:#ea580c;color:#fff!important;padding:8px 16px;border-radius:0 6px 6px 0;text-decoration:none">📥 下载全部表格</a>
+      </span>
+    </h2>
+  <div class="table-box"><table id="table0"><thead><tr><th>#</th><th>商品名称</th><th>价格</th><th>30天订单</th><th>公司</th><th>总分</th></tr></thead><tbody><tr><td>1</td><td>示例商品 A</td><td>¥15.0</td><td>17,499</td><td>示例公司A</td><td>90</td></tr><tr><td>2</td><td>示例商品 B</td><td>¥21.0</td><td>8,321</td><td>示例公司B</td><td>82</td></tr><tr><td>3</td><td>示例商品 C</td><td>¥37.5</td><td>2,966</td><td>示例公司C</td><td>72</td></tr></tbody></table></div>
+  <div class="insight-box"><h4>关键洞察</h4><ul><li>示例洞察文案一</li><li>示例洞察文案二</li></ul></div>
   </div>
 </div>
 <!-- Footer -->
@@ -128,7 +128,7 @@ tr:hover td { background: #262626; }
 <script>
 function copyShareText(){
   var btn = document.querySelector('.copy-share-btn');
-  var text = "标题：V73 报告模板预览\\n链接：（上传后填写）\\n数据源：Dinzee\\n共创者：Dino\\n报告日期：2026-07-24\\n丁支图谱 dinzee.ai";
+  var text = "标题：V73 报告模板预览\n链接：（上传后填写公网链接）\n数据源：Dinzee（MCP API）\n共创者：Dino\n报告日期：2026-07-24\n丁支图谱 dinzee.ai";
   function done(ok){
     if(!btn) return;
     btn.innerText = ok ? '✅ 已复制' : '复制失败';
